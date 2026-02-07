@@ -76,5 +76,4 @@ Build the app:
 ```bash
 npm run build
 ```
-Then deploy the generated `dist/` folder to your hosting platform (Vercel, Netlify, static hosting, etc.).
 
