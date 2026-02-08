@@ -1,10 +1,11 @@
-﻿
+
 import React, { useState, useEffect } from 'react';
 import { UserRole } from '../types';
 
 interface AuthViewProps {
   onLogin: (role: UserRole) => void;
   initialMode?: 'login' | 'signup';
+  initialRole?: UserRole | null;
 }
 
 const VALID_CREDENTIALS = {
@@ -18,7 +19,7 @@ const VALID_CREDENTIALS = {
   }
 };
 
-const AuthView: React.FC<AuthViewProps> = ({ onLogin, initialMode = 'login' }) => {
+const AuthView: React.FC<AuthViewProps> = ({ onLogin, initialMode = 'login', initialRole = null }) => {
   const [activeRole, setActiveRole] = useState<UserRole | null>(null);
   const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
   const [username, setUsername] = useState('');
@@ -31,6 +32,15 @@ const AuthView: React.FC<AuthViewProps> = ({ onLogin, initialMode = 'login' }) =
   useEffect(() => {
     setMode(initialMode);
   }, [initialMode]);
+
+  useEffect(() => {
+    setError(null);
+    setIsSubmitting(false);
+    setUsername('');
+    setPassword('');
+    setExtraInfo('');
+    setActiveRole(initialRole);
+  }, [initialRole]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -262,4 +272,3 @@ const AuthView: React.FC<AuthViewProps> = ({ onLogin, initialMode = 'login' }) =
 };
 
 export default AuthView;
-
