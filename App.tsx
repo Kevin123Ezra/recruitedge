@@ -13,6 +13,7 @@ const App: React.FC = () => {
   const [role, setRole] = useState<UserRole | null>(null);
   const [view, setView] = useState<View>('auth');
   const [authInitialMode, setAuthInitialMode] = useState<'login' | 'signup'>('login');
+  const [authInitialRole, setAuthInitialRole] = useState<UserRole | null>(null);
   const [state, setState] = useState<AppState>({
     resumeText: '',
     jobDescription: '',
@@ -57,11 +58,13 @@ const App: React.FC = () => {
     setRole(null);
     setView('auth');
     setAuthInitialMode('login');
+    setAuthInitialRole(null);
     setState(p => ({ ...p, analysis: null }));
   };
 
-  const openAuth = (mode: 'login' | 'signup') => {
+  const openAuth = (mode: 'login' | 'signup', selectedRole: UserRole | null = null) => {
     setAuthInitialMode(mode);
+    setAuthInitialRole(selectedRole);
     setView('auth');
   };
 
@@ -135,8 +138,26 @@ const App: React.FC = () => {
             </div>
           ) : (
             <div className="flex items-center gap-4">
-              <button onClick={() => openAuth('login')} className="text-[10px] font-black px-6 py-3 text-slate-500 hover:text-white transition-all uppercase tracking-widest">Login</button>
-              <button onClick={() => openAuth('signup')} className="text-[10px] font-black px-8 py-3 bg-indigo-600 text-white rounded-2xl hover:scale-105 active:scale-95 transition-all uppercase tracking-widest shadow-2xl shadow-indigo-600/20">Sign Up</button>
+              <button
+                onClick={() => openAuth('login', 'seeker')}
+                className={`text-[10px] font-black px-8 py-3 rounded-2xl transition-all uppercase tracking-widest active:scale-95 ${
+                  authInitialRole === 'seeker'
+                    ? 'bg-indigo-600 text-white shadow-2xl shadow-indigo-600/30'
+                    : 'text-slate-500 border border-white/10 hover:border-indigo-500/40 hover:text-white hover:bg-indigo-500/10'
+                }`}
+              >
+                Seeker
+              </button>
+              <button
+                onClick={() => openAuth('login', 'recruiter')}
+                className={`text-[10px] font-black px-8 py-3 rounded-2xl transition-all uppercase tracking-widest active:scale-95 ${
+                  authInitialRole === 'recruiter'
+                    ? 'bg-emerald-600 text-white shadow-2xl shadow-emerald-600/30'
+                    : 'text-slate-500 border border-white/10 hover:border-emerald-500/40 hover:text-white hover:bg-emerald-500/10'
+                }`}
+              >
+                Recruiter
+              </button>
             </div>
           )}
         </div>
@@ -156,7 +177,7 @@ const App: React.FC = () => {
           </div>
         )}
 
-        {view === 'auth' && <AuthView onLogin={handleLogin} initialMode={authInitialMode} />}
+        {view === 'auth' && <AuthView onLogin={handleLogin} initialMode={authInitialMode} initialRole={authInitialRole} />}
         
         {view === 'tool' && role === 'seeker' && (
           <div className="animate-in fade-in slide-in-from-bottom-5 duration-1000">
